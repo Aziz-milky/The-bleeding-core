@@ -8,14 +8,19 @@ from gui import GUI
 from tilemap import TileMap
 
 pygame.init()
+
+display_info = pygame.display.Info()
+SCREEN_WIDTH = display_info.current_w
+SCREEN_HEIGHT = display_info.current_h
+
 FPS = 60
 BLACK = (0, 0, 0)
 WHITE = (255, 255, 255)
 
 class Game:
     def __init__(self):
-        self.screen = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
-        pygame.display.set_caption("Bleeding Core")
+        self.screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT), pygame.FULLSCREEN)
+        pygame.display.set_caption("Roguelike Game")
         self.clock = pygame.time.Clock()
         self.running = True
         
@@ -36,6 +41,12 @@ class Game:
         
         self.gui = GUI()
         
+    def get_mouse_world_pos(self):
+        mouse_screen_pos = pygame.mouse.get_pos()
+        world_x = mouse_screen_pos[0] + self.camera.offset.x
+        world_y = mouse_screen_pos[1] + self.camera.offset.y
+        return pygame.math.Vector2(world_x, world_y)
+    
     def run(self):
         while self.running:
             dt = self.clock.tick(FPS) / 1000.0
@@ -61,6 +72,16 @@ class Game:
                     self.player.health.heal(15)
                 if event.key == pygame.K_k:
                     self.damage_nearest_enemy()
+            
+            if event.type == pygame.MOUSEBUTTONDOWN:
+                if event.button == 1:
+                    if self.player.melee_attack():
+                        hit_enemies = self.player.get_melee_targets(self.enemies)
+                        for enemy in hit_enemies:
+                            enemy.health.take_damage(self.player.melee_weapon.damage)
+                
+                if event.button == 3:
+                    self.player.ranged_attack()
     
     def damage_nearest_enemy(self):
         nearest_enemy = None
@@ -77,8 +98,11 @@ class Game:
             nearest_enemy.health.take_damage(30)
     
     def update(self, dt):
-        self.player.update(dt, self.tilemap)
+        mouse_world_pos = self.get_mouse_world_pos()
+        self.player.update(dt, self.tilemap, mouse_world_pos)
         self.camera.update(self.player)
+        
+        self.player.check_bullet_collisions(self.enemies)
         
         for enemy in self.enemies:
             enemy.update(dt, self.player, self.tilemap)
@@ -103,10 +127,23 @@ class Game:
         self.player.draw(self.screen, self.camera)
         self.gui.draw(self.screen, self.player, self.enemies)
         
-        screen_width = self.screen.get_width()
+        mouse_screen_pos = pygame.mouse.get_pos()
+        pygame.draw.circle(self.screen, (255, 255, 255), mouse_screen_pos, 3, 1)
+        pygame.draw.circle(self.screen, (255, 255, 255), mouse_screen_pos, 8, 1)
+        
         font = pygame.font.Font(None, 24)
         fps_text = font.render(f"FPS: {int(self.clock.get_fps())}", True, WHITE)
-        self.screen.blit(fps_text, (screen_width - 100, 10))
+        self.screen.blit(fps_text, (SCREEN_WIDTH - 100, 10))
+        
+        controls_text = [
+            "WASD - Move",
+            "Mouse - Aim",
+            "Left Click - Melee",
+            "Right Click - Shoot"
+        ]
+        for i, text in enumerate(controls_text):
+            surface = font.render(text, True, WHITE)
+            self.screen.blit(surface, (10, SCREEN_HEIGHT - 120 + i * 30))
         
         pygame.display.flip()
 
