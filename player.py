@@ -1,4 +1,4 @@
-# player.py
+# player.py - Player character with weapons
 import pygame
 import math
 from health import Health
@@ -131,7 +131,6 @@ class Player:
         self.draw_weapon_placeholder(screen, weapon_pos, weapon_angle)
         
         pygame.draw.circle(screen, self.color, (int(cam_pos.x), int(cam_pos.y)), self.size)
-        
         pygame.draw.circle(screen, (255, 255, 255), (int(cam_pos.x), int(cam_pos.y)), self.size, 2)
         
         for bullet in self.bullets:

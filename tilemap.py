@@ -1,4 +1,4 @@
-# tilemap.py
+# tilemap.py - Tiled map loader
 import pygame
 import pytmx
 
@@ -23,10 +23,6 @@ class TileMap:
             
             self.load_collision_layer()
             self.load_spawn_points()
-            print(f"Map loaded: {self.width}x{self.height}")
-            print(f"Player spawn: {self.player_spawn}")
-            print(f"Enemy spawns: {len(self.enemy_spawns)}")
-            print(f"Collision tiles: {len(self.collision_tiles)}")
             
         except Exception as e:
             print(f"Could not load tilemap: {filename} - {e}")

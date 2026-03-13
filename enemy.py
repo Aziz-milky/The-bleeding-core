@@ -1,4 +1,4 @@
-# enemy.py
+# enemy.py - Enemy AI
 import pygame
 import random
 from health import Health

@@ -1,4 +1,4 @@
-# health.py
+# health.py - Health system
 class Health:
     def __init__(self, max_health):
         self.max_health = max_health

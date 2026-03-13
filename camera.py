@@ -1,4 +1,4 @@
-# camera.py
+# camera.py - Static camera that snaps to room center
 import pygame
 
 class Camera:
@@ -6,21 +6,22 @@ class Camera:
         self.map_width = map_width
         self.map_height = map_height
         self.offset = pygame.math.Vector2(0, 0)
-        self.screen_width = pygame.display.get_surface().get_width()
-        self.screen_height = pygame.display.get_surface().get_height()
+        
+        display_info = pygame.display.Info()
+        self.screen_width = display_info.current_w
+        self.screen_height = display_info.current_h
+        
+        self.center_on_room()
     
-    def update(self, target):
-        self.screen_width = pygame.display.get_surface().get_width()
-        self.screen_height = pygame.display.get_surface().get_height()
-        
-        self.offset.x = target.pos.x - self.screen_width / 2
-        self.offset.y = target.pos.y - self.screen_height / 2
-        
-        self.offset.x = max(0, self.offset.x)
-        self.offset.y = max(0, self.offset.y)
-        
-        self.offset.x = min(self.map_width - self.screen_width, self.offset.x)
-        self.offset.y = min(self.map_height - self.screen_height, self.offset.y)
+    def center_on_room(self):
+        self.offset.x = (self.map_width - self.screen_width) / 2
+        self.offset.y = (self.map_height - self.screen_height) / 2
+    
+    def update(self, target=None):
+        pass
+    
+    def snap_to_room(self):
+        self.center_on_room()
     
     def apply(self, pos):
         return pygame.math.Vector2(pos.x - self.offset.x, pos.y - self.offset.y)

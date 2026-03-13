@@ -1,4 +1,4 @@
-# gui.py
+# gui.py - In-game UI
 import pygame
 
 class HealthBar:

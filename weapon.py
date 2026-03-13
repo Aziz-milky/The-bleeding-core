@@ -1,4 +1,4 @@
-# weapon.py
+# weapon.py - Weapon systems
 import pygame
 import math
 
