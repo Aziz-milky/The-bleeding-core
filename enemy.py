@@ -76,11 +76,41 @@ class Enemy:
         pygame.draw.circle(screen, color, (int(cam_pos.x), int(cam_pos.y)), self.size)
         self.draw_health_bar(screen, cam_pos)
     
+    def draw_offset(self, screen, camera, offset_x, offset_y):
+        """Draw enemy at offset position (for adjacent rooms)"""
+        cam_pos = camera.apply(self.pos)
+        cam_pos = (int(cam_pos.x) + offset_x, int(cam_pos.y) + offset_y)
+        
+        if not self.health.is_alive():
+            pygame.draw.circle(screen, (80, 80, 80), cam_pos, self.size)
+            return
+        
+        color = self.color if self.state == self.PATROL else (255, 100, 100)
+        pygame.draw.circle(screen, color, cam_pos, self.size)
+        self.draw_health_bar_offset(screen, cam_pos)
+    
     def draw_health_bar(self, screen, cam_pos):
         bar_width = 40
         bar_height = 5
         bar_x = cam_pos.x - bar_width // 2
         bar_y = cam_pos.y - self.size - 10
+        
+        bg_rect = pygame.Rect(bar_x, bar_y, bar_width, bar_height)
+        pygame.draw.rect(screen, (100, 0, 0), bg_rect)
+        
+        fill_width = int(bar_width * self.health.get_health_percentage())
+        if fill_width > 0:
+            fill_rect = pygame.Rect(bar_x, bar_y, fill_width, bar_height)
+            pygame.draw.rect(screen, (255, 0, 0), fill_rect)
+        
+        pygame.draw.rect(screen, (255, 255, 255), bg_rect, 1)
+    
+    def draw_health_bar_offset(self, screen, cam_pos):
+        """Draw health bar at offset position"""
+        bar_width = 40
+        bar_height = 5
+        bar_x = cam_pos[0] - bar_width // 2
+        bar_y = cam_pos[1] - self.size - 10
         
         bg_rect = pygame.Rect(bar_x, bar_y, bar_width, bar_height)
         pygame.draw.rect(screen, (100, 0, 0), bg_rect)

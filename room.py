@@ -57,17 +57,19 @@ class Door:
 
 
 class Room:
-    def __init__(self, tilemap):
+    def __init__(self, tilemap, row=0, col=0):
         self.tilemap = tilemap
+        self.row = row
+        self.col = col
         self.doors = {}
         self.enemies = []
+        self.enemies_spawned = False
+        self.num_enemies_to_spawn = 0
         self.has_ladder = False
         self.ladder_rect = None
         
         self.load_doors()
         self.create_ladder_placeholder()
-        
-        print(f"Room initialized with {len(self.doors)} doors: {list(self.doors.keys())}")
     
     def load_doors(self):
         if not hasattr(self.tilemap.tmx_data, 'objects'):
@@ -124,7 +126,11 @@ class Room:
         return self.get_center_position()
     
     def spawn_enemies(self, num_enemies=3):
+        if self.enemies_spawned:
+            return
+
         self.enemies.clear()
+        self.enemies_spawned = True
         
         max_attempts = 100
         spawned = 0
@@ -157,15 +163,6 @@ class Room:
     def update(self, dt, player):
         for enemy in self.enemies:
             enemy.update(dt, player, self.tilemap)
-            
-            if not enemy.health.is_alive() and not hasattr(enemy, 'respawn_timer'):
-                enemy.respawn_timer = 5.0
-            
-            if hasattr(enemy, 'respawn_timer'):
-                enemy.respawn_timer -= dt
-                if enemy.respawn_timer <= 0:
-                    enemy.health.current_health = enemy.health.max_health
-                    delattr(enemy, 'respawn_timer')
     
     def draw(self, screen, camera):
         for enemy in self.enemies:

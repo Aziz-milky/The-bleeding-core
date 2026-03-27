@@ -62,3 +62,19 @@ class TileMap:
                             world_y = y * self.tile_height
                             pos = camera.apply(pygame.math.Vector2(world_x, world_y))
                             surface.blit(tile, (int(pos.x), int(pos.y)))
+    
+    def render_offset(self, surface, camera, offset_x, offset_y):
+        """Render tilemap at an offset position (for adjacent rooms)"""
+        if not self.loaded:
+            return
+        
+        for layer in self.tmx_data.visible_layers:
+            if isinstance(layer, pytmx.TiledTileLayer):
+                for x, y, gid in layer:
+                    if gid != 0:
+                        tile = self.tmx_data.get_tile_image_by_gid(gid)
+                        if tile:
+                            world_x = x * self.tile_width
+                            world_y = y * self.tile_height
+                            pos = camera.apply(pygame.math.Vector2(world_x, world_y))
+                            surface.blit(tile, (int(pos.x) + offset_x, int(pos.y) + offset_y))

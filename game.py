@@ -193,7 +193,7 @@ class Game:
             floor_text = font.render(f"Floor: {self.floor_manager.current_floor_number}", True, WHITE)
             self.screen.blit(floor_text, (SCREEN_WIDTH - 150, 40))
             
-            room_text = font.render(f"Room: {self.floor_manager.current_floor.current_room_index + 1}/{self.floor_manager.current_floor.num_rooms}", True, WHITE)
+            room_text = font.render(f"Room: {self.floor_manager.current_floor.player_room_pos}", True, WHITE)
             self.screen.blit(room_text, (SCREEN_WIDTH - 150, 70))
             
             enemy_text = font.render(f"Enemies: {len([e for e in enemies if e.health.is_alive()])}", True, WHITE)
