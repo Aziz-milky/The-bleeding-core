@@ -1,0 +1,62 @@
+[
+  {
+    "score": 6372,
+    "end_reason": "died",
+    "time_survived": 240.50599999996084,
+    "enemies_killed": 29,
+    "damage_dealt": 3182,
+    "damage_taken": 250,
+    "rooms_cleared": 0,
+    "date": "2026-05-22 06:24"
+  },
+  {
+    "score": 1391,
+    "end_reason": "died",
+    "time_survived": 150.60699999999918,
+    "enemies_killed": 5,
+    "damage_dealt": 720,
+    "damage_taken": 100,
+    "rooms_cleared": 0,
+    "date": "2026-05-21 22:02"
+  },
+  {
+    "score": 1273,
+    "end_reason": "died",
+    "time_survived": 104.4930000000094,
+    "enemies_killed": 5,
+    "damage_dealt": 680,
+    "damage_taken": 125,
+    "rooms_cleared": 0,
+    "date": "2026-05-22 07:14"
+  },
+  {
+    "score": 39,
+    "end_reason": "died",
+    "time_survived": 29.871999999998685,
+    "enemies_killed": 0,
+    "damage_dealt": 0,
+    "damage_taken": 100,
+    "rooms_cleared": 0,
+    "date": "2026-05-21 22:03"
+  },
+  {
+    "score": 0,
+    "end_reason": "died",
+    "time_survived": 3.9449999999999985,
+    "enemies_killed": 0,
+    "damage_dealt": 0,
+    "damage_taken": 100,
+    "rooms_cleared": 0,
+    "date": "2026-05-12 22:02"
+  },
+  {
+    "score": 0,
+    "end_reason": "died",
+    "time_survived": 3.9479999999999946,
+    "enemies_killed": 0,
+    "damage_dealt": 0,
+    "damage_taken": 100,
+    "rooms_cleared": 0,
+    "date": "2026-05-12 22:14"
+  }
+]

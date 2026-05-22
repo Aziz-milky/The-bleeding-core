@@ -1,0 +1,8 @@
+{
+  "coins": 6,
+  "powerups": {
+    "damage": 1,
+    "max_health": 1
+  },
+  "abilities": {}
+}
